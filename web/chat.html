@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>Mensajería interna · Junior Salud</title>
+  <link rel="stylesheet" href="/estilo.css">
+  <link rel="icon" href="/logo.png">
+</head>
+<body>
+  <div id="aviso-red">Sin conexión con el servidor… reintentando</div>
+
+  <div id="app">
+    <!-- ═══ Barra lateral: lista de chats ═══ -->
+    <aside id="lateral">
+      <div class="cabecera-lateral">
+        <div style="flex:1">
+          <h1>Mensajería interna</h1>
+          <span class="mi-nombre" id="mi-nombre"></span>
+        </div>
+        <button id="btn-nuevo-chat" title="Nuevo chat o grupo" style="font-size:22px; color:#fff">＋</button>
+      </div>
+
+      <input id="buscador" placeholder="Buscar persona o grupo…" autocomplete="off">
+
+      <div id="lista-chats"></div>
+
+      <div id="pie-lateral">
+        <span style="flex:1">
+          <span id="estado-conexion">● Conectado</span>
+        </span>
+        <a href="/admin" id="enlace-admin" style="display:none">Admin</a>
+        <a href="#" id="salir">Salir</a>
+      </div>
+    </aside>
+
+    <!-- ═══ Conversación ═══ -->
+    <section id="conversacion">
+      <div class="aviso-vacio" id="sin-chat">
+        <div class="icono">💬</div>
+        <h2>Mensajería interna de la clínica</h2>
+        <p>Seleccione una conversación de la lista,<br>o toque <strong>＋</strong> para comenzar una nueva.</p>
+      </div>
+
+      <div id="vista-chat" style="display:none; flex:1; flex-direction:column; min-height:0">
+        <div class="cabecera-chat">
+          <button id="btn-volver">‹</button>
+          <div class="avatar" id="cab-avatar"></div>
+          <div class="datos">
+            <div class="nombre" id="cab-nombre"></div>
+            <div class="estado" id="cab-estado"></div>
+          </div>
+        </div>
+
+        <div id="mensajes"></div>
+
+        <div id="zona-escritura">
+          <button id="btn-adjuntar" title="Adjuntar imagen o archivo">📎</button>
+          <textarea id="entrada" rows="1" placeholder="Escriba un mensaje…"></textarea>
+          <button id="btn-enviar" title="Enviar">➤</button>
+          <input type="file" id="selector-archivo" hidden>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ═══ Modal: nuevo chat / nuevo grupo ═══ -->
+  <div class="fondo-modal" id="modal-nuevo">
+    <div class="modal">
+      <h2 id="modal-titulo">Nueva conversación</h2>
+      <div id="modal-cuerpo"></div>
+      <div class="acciones">
+        <button class="boton secundario" id="modal-cancelar">Cancelar</button>
+        <button class="boton" id="modal-accion" style="display:none">Crear grupo</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/chat.js"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+# Datos en tiempo de ejecución (contienen conversaciones reales)
+servidor/datos.json
+
+# Logs
+*.log
+
+# SO
+.DS_Store
+Thumbs.db

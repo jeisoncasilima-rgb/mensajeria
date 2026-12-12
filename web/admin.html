@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Administración · Mensajería interna</title>
+  <link rel="stylesheet" href="/estilo.css">
+  <link rel="icon" href="/logo.png">
+</head>
+<body>
+  <div style="background:var(--verde);color:#fff;padding:14px 20px;display:flex;align-items:center;gap:12px">
+    <img src="/logo.png" alt="logo" style="height:34px">
+    <div style="flex:1">
+      <strong>Administración de la mensajería</strong>
+      <div style="font-size:12px;opacity:.85" id="barra-perfil"></div>
+    </div>
+    <a href="/chat" style="color:#fff;font-weight:600;font-size:14px;text-decoration:none">← Volver al chat</a>
+  </div>
+
+  <div id="admin-contenido">
+    <div class="mensaje-error" id="error"></div>
+    <div class="mensaje-ok" id="ok"></div>
+
+    <!-- ═══ Crear usuario ═══ -->
+    <div class="seccion-admin">
+      <h2>👤 Crear usuario</h2>
+      <div class="fila-form">
+        <div class="campo">
+          <label>Usuario (sin espacios)</label>
+          <input id="n-usuario" placeholder="ej: dra.martinez">
+        </div>
+        <div class="campo">
+          <label>Nombre completo</label>
+          <input id="n-nombre" placeholder="ej: Dra. Martínez">
+        </div>
+        <div class="campo" style="max-width:130px">
+          <label>PIN (4-8 dígitos)</label>
+          <input id="n-pin" inputmode="numeric" placeholder="ej: 4444">
+        </div>
+        <div class="campo" style="max-width:150px">
+          <label>Rol</label>
+          <select id="n-rol">
+            <option value="staff">Personal</option>
+            <option value="admin">Administrador</option>
+          </select>
+        </div>
+        <button class="boton" id="btn-crear-usuario">Crear</button>
+      </div>
+    </div>
+
+    <!-- ═══ Lista de usuarios ═══ -->
+    <div class="seccion-admin">
+      <h2>👥 Personal registrado</h2>
+      <table>
+        <thead>
+          <tr><th>Usuario</th><th>Nombre</th><th>Rol</th><th>Cambiar PIN</th><th></th></tr>
+        </thead>
+        <tbody id="tabla-usuarios"></tbody>
+      </table>
+    </div>
+
+    <!-- ═══ Grupos ═══ -->
+    <div class="seccion-admin">
+      <h2>💬 Grupos existentes</h2>
+      <div id="lista-grupos" style="display:flex;flex-direction:column;gap:10px"></div>
+      <p style="color:var(--texto-suave);font-size:13px;margin-top:10px">
+        Los grupos también se pueden crear desde el chat, con el botón ＋ → “Crear un grupo”.
+      </p>
+    </div>
+  </div>
+
+  <script src="/admin.js"></script>
+</body>
+</html>

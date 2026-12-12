@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>Mensajería interna · Junior Salud</title>
+  <link rel="stylesheet" href="/estilo.css">
+  <link rel="icon" href="/logo.png">
+</head>
+<body>
+  <div class="pagina">
+    <form class="tarjeta" id="formulario">
+      <img class="logo" src="/logo.png" alt="Junior Salud">
+      <h1>Mensajería interna</h1>
+      <p class="sub">Comunicación del personal · red local de la clínica</p>
+
+      <div class="mensaje-error" id="error"></div>
+
+      <div class="campo">
+        <label for="usuario">Usuario</label>
+        <input id="usuario" autocomplete="username" autocapitalize="none" required>
+      </div>
+
+      <div class="campo">
+        <label for="pin">PIN</label>
+        <input id="pin" type="password" inputmode="numeric" autocomplete="current-password" required>
+      </div>
+
+      <button class="boton" type="submit" id="btn" style="width:100%">Ingresar</button>
+    </form>
+  </div>
+
+  <script>
+    'use strict';
+    const $ = s => document.querySelector(s);
+
+    // Si ya tiene sesión, va directo al chat
+    if (localStorage.getItem('msj_token')) location.href = '/chat';
+
+    $('#formulario').addEventListener('submit', async ev => {
+      ev.preventDefault();
+      const btn = $('#btn');
+      $('#error').classList.remove('visible');
+      btn.disabled = true;
+      btn.textContent = 'Ingresando…';
+      try {
+        const r = await fetch('/api/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ usuario: $('#usuario').value, pin: $('#pin').value })
+        });
+        const datos = await r.json();
+        if (!r.ok) throw new Error(datos.error || 'No se pudo ingresar');
+        localStorage.setItem('msj_token', datos.token);
+        localStorage.setItem('msj_perfil', JSON.stringify(datos.perfil));
+        location.href = '/chat';
+      } catch (e) {
+        $('#error').textContent = e.message === 'Failed to fetch'
+          ? 'No se pudo conectar con el servidor. Verifique que esté encendido.'
+          : e.message;
+        $('#error').classList.add('visible');
+        btn.disabled = false;
+        btn.textContent = 'Ingresar';
+      }
+    });
+  </script>
+</body>
+</html>
